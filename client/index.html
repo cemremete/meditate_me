@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditate Me - Meditation & Wellness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Pearl particle canvas for ambient animation -->
+    <canvas id="pearlCanvas"></canvas>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" class="mm-logo">
+                    <defs>
+                        <linearGradient id="ribbonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FFB6C1;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#FF69B4;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <!-- Left M -->
+                    <path d="M 20 80 L 20 30 L 35 60 L 50 30 L 50 80" fill="none" stroke="url(#ribbonGradient)" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Right M -->
+                    <path d="M 50 80 L 50 30 L 65 60 L 80 30 L 80 80" fill="none" stroke="url(#ribbonGradient)" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Pearl accents -->
+                    <circle cx="35" cy="25" r="4" fill="#FFFFFF" opacity="0.8"/>
+                    <circle cx="65" cy="25" r="4" fill="#FFFFFF" opacity="0.8"/>
+                </svg>
+                <span>Meditate Me</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+                <li><a href="#" data-page="timer" class="nav-link">Timer</a></li>
+                <li><a href="#" data-page="breathing" class="nav-link">Breathing</a></li>
+                <li><a href="#" data-page="sounds" class="nav-link">Sounds</a></li>
+                <li><a href="#" data-page="moon" class="nav-link">Moon</a></li>
+                <li><a href="#" data-page="rituals" class="nav-link">Rituals</a></li>
+                <li><a href="#" data-page="achievements" class="nav-link">Achievements</a></li>
+                <li><a href="#" data-page="pmr" class="nav-link">PMR</a></li>
+                <li><a href="#" data-page="group" class="nav-link">Community</a></li>
+                <li><a href="#" data-page="mood" class="nav-link">Mood Music</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Welcome to Your Meditation Sanctuary</h1>
+                    <p>Find peace, build habits, and connect with your inner calm</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" data-page="timer">Start Meditating</button>
+                        <button class="btn btn-secondary" data-page="breathing">Breathing Guide</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <svg class="breathing-circle" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="80" fill="none" stroke="#FFB6C1" stroke-width="2" opacity="0.3"/>
+                        <circle cx="100" cy="100" r="60" fill="none" stroke="#FFC0CB" stroke-width="2" opacity="0.5"/>
+                        <circle cx="100" cy="100" r="40" fill="none" stroke="#FF69B4" stroke-width="2" opacity="0.7"/>
+                        <circle cx="100" cy="100" r="20" fill="#FFFFFF" opacity="0.8"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Meditation Timer</h3>
+                    <p>Customize your meditation duration with presets or go freestyle</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Breathing Guides</h3>
+                    <p>Master different breathing patterns for calm and focus</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Ambient Sounds</h3>
+                    <p>Mix and match sounds to create your perfect meditation</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Moon Phases</h3>
+                    <p>Track lunar cycles and optimize your practice</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Achievements</h3>
+                    <p>Earn pearl badges and celebrate your progress</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Community</h3>
+                    <p>Meditate with thousands of souls worldwide</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timer Page -->
+        <section id="timer" class="page">
+            <div class="page-header">
+                <h2>Meditation Timer</h2>
+                <p>Choose your duration and find your peace</p>
+            </div>
+            
+            <div class="timer-container">
+                <div class="timer-presets">
+                    <button class="preset-btn" data-minutes="5">5 min</button>
+                    <button class="preset-btn" data-minutes="10">10 min</button>
+                    <button class="preset-btn" data-minutes="15">15 min</button>
+                    <button class="preset-btn" data-minutes="20">20 min</button>
+                    <button class="preset-btn" data-minutes="30">30 min</button>
+                    <button class="preset-btn" data-minutes="custom">Custom</button>
+                </div>
+
+                <div class="timer-display">
+                    <svg class="progress-circle" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="90" fill="none" stroke="#FFB6C1" stroke-width="2" opacity="0.2"/>
+                        <circle class="progress-ring" cx="100" cy="100" r="90" fill="none" stroke="#FF69B4" stroke-width="3" stroke-dasharray="565.48" stroke-dashoffset="565.48" stroke-linecap="round"/>
+                    </svg>
+                    <div class="timer-text">
+                        <span class="timer-value">00:00</span>
+                        <span class="timer-label">Ready to meditate?</span>
+                    </div>
+                </div>
+
+                <div class="timer-controls">
+                    <button class="btn btn-secondary" id="pauseBtn" disabled>Pause</button>
+                    <button class="btn btn-primary" id="startBtn">Start</button>
+                    <button class="btn btn-secondary" id="stopBtn" disabled>Stop</button>
+                </div>
+
+                <div class="custom-timer" style="display: none;">
+                    <input type="number" id="customMinutes" min="1" max="120" placeholder="Minutes">
+                    <button class="btn btn-primary" id="setCustomBtn">Set</button>
+                </div>
+
+                <div class="session-stats">
+                    <h3>Today's Sessions</h3>
+                    <div id="sessionsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Breathing Guide Page -->
+        <section id="breathing" class="page">
+            <div class="page-header">
+                <h2>Breathing Guide</h2>
+                <p>Follow the rhythm of your breath</p>
+            </div>
+
+            <div class="breathing-container">
+                <div class="breathing-patterns">
+                    <button class="pattern-btn active" data-pattern="4-7-8">4-7-8 Breathing</button>
+                    <button class="pattern-btn" data-pattern="box">Box Breathing</button>
+                    <button class="pattern-btn" data-pattern="5-5-5">5-5-5 Breathing</button>
+                </div>
+
+                <div class="breathing-visual">
+                    <svg class="breathing-guide" viewBox="0 0 200 200">
+                        <defs>
+                            <linearGradient id="breathGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#FFB6C1;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#FF69B4;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="breath-circle" cx="100" cy="100" r="50" fill="url(#breathGradient)" opacity="0.6"/>
+                    </svg>
+                    <div class="breath-text">
+                        <span class="breath-cue">Breathe In</span>
+                    </div>
+                </div>
+
+                <div class="breathing-info">
+                    <p class="pattern-description"></p>
+                    <button class="btn btn-primary" id="startBreathingBtn">Start Breathing Guide</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ambient Sounds Page -->
+        <section id="sounds" class="page">
+            <div class="page-header">
+                <h2>Ambient Sounds</h2>
+                <p>Create your perfect soundscape</p>
+            </div>
+
+            <div class="sounds-container">
+                <div class="sound-mixer">
+                    <div class="sound-track">
+                        <div class="sound-header">
+                            <span class="sound-name">Rain</span>
+                            <span class="sound-volume">50%</span>
+                        </div>
+                        <input type="range" class="sound-slider" min="0" max="100" value="50" data-sound="rain">
+                        <audio id="rain-audio" preload="metadata"></audio>
+                    </div>
+
+                    <div class="sound-track">
+                        <div class="sound-header">
+                            <span class="sound-name">Ocean</span>
+                            <span class="sound-volume">50%</span>
+                        </div>
+                        <input type="range" class="sound-slider" min="0" max="100" value="50" data-sound="ocean">
+                        <audio id="ocean-audio" preload="metadata"></audio>
+                    </div>
+
+                    <div class="sound-track">
+                        <div class="sound-header">
+                            <span class="sound-name">Forest</span>
+                            <span class="sound-volume">50%</span>
+                        </div>
+                        <input type="range" class="sound-slider" min="0" max="100" value="50" data-sound="forest">
+                        <audio id="forest-audio" preload="metadata"></audio>
+                    </div>
+
+                    <div class="sound-track">
+                        <div class="sound-header">
+                            <span class="sound-name">Singing Bowls</span>
+                            <span class="sound-volume">50%</span>
+                        </div>
+                        <input type="range" class="sound-slider" min="0" max="100" value="50" data-sound="bowls">
+                        <audio id="bowls-audio" preload="metadata"></audio>
+                    </div>
+
+                    <div class="sound-track">
+                        <div class="sound-header">
+                            <span class="sound-name">Piano</span>
+                            <span class="sound-volume">50%</span>
+                        </div>
+                        <input type="range" class="sound-slider" min="0" max="100" value="50" data-sound="piano">
+                        <audio id="piano-audio" preload="metadata"></audio>
+                    </div>
+
+                    <div class="sound-track">
+                        <div class="sound-header">
+                            <span class="sound-name">White Noise</span>
+                            <span class="sound-volume">50%</span>
+                        </div>
+                        <input type="range" class="sound-slider" min="0" max="100" value="50" data-sound="whitenoise">
+                        <audio id="whitenoise-audio" preload="metadata"></audio>
+                    </div>
+                </div>
+
+                <div class="sound-controls">
+                    <button class="btn btn-primary" id="playAllBtn">Play All</button>
+                    <button class="btn btn-secondary" id="stopAllBtn">Stop All</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Moon Phase Tracker -->
+        <section id="moon" class="page">
+            <div class="page-header">
+                <h2>Moon Phase Tracker</h2>
+                <p>Align your practice with lunar cycles</p>
+            </div>
+
+            <div class="moon-container">
+                <div class="moon-display">
+                    <svg class="moon-svg" viewBox="0 0 200 200">
+                        <defs>
+                            <radialGradient id="moonGradient">
+                                <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#FFB6C1;stop-opacity:0.5" />
+                            </radialGradient>
+                        </defs>
+                        <circle class="moon-circle" cx="100" cy="100" r="70" fill="url(#moonGradient)"/>
+                        <circle class="moon-shadow" cx="100" cy="100" r="70" fill="none" stroke="#FFB6C1" stroke-width="1" opacity="0.3"/>
+                    </svg>
+                    <div class="moon-info">
+                        <h3 id="moonPhase">New Moon</h3>
+                        <p id="moonRecommendation">Perfect for new beginnings and setting intentions</p>
+                    </div>
+                </div>
+
+                <div class="moon-calendar">
+                    <div class="calendar-header">
+                        <button id="prevMonth">&lt;</button>
+                        <h3 id="monthYear"></h3>
+                        <button id="nextMonth">&gt;</button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                </div>
+
+                <div class="moon-phases-list">
+                    <h3>8 Lunar Phases</h3>
+                    <div id="phasesList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rituals Page -->
+        <section id="rituals" class="page">
+            <div class="page-header">
+                <h2>Daily Rituals</h2>
+                <p>Build consistent habits with morning and evening routines</p>
+            </div>
+
+            <div class="rituals-container">
+                <div class="ritual-section">
+                    <div class="ritual-header">
+                        <h3>🌅 Morning Ritual</h3>
+                        <span class="streak-badge" id="morningStreak">Streak: 0 days</span>
+                    </div>
+                    <div class="ritual-checklist" id="morningChecklist"></div>
+                    <button class="btn btn-secondary" id="editMorningBtn">Edit</button>
+                </div>
+
+                <div class="ritual-section">
+                    <div class="ritual-header">
+                        <h3>🌙 Evening Ritual</h3>
+                        <span class="streak-badge" id="eveningStreak">Streak: 0 days</span>
+                    </div>
+                    <div class="ritual-checklist" id="eveningChecklist"></div>
+                    <button class="btn btn-secondary" id="editEveningBtn">Edit</button>
+                </div>
+            </div>
+
+            <div class="ritual-edit-modal" id="ritualModal" style="display: none;">
+                <div class="modal-content">
+                    <h3 id="modalTitle">Edit Ritual</h3>
+                    <div id="ritualEditForm"></div>
+                    <button class="btn btn-primary" id="saveRitualBtn">Save</button>
+                    <button class="btn btn-secondary" id="closeRitualBtn">Cancel</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Page -->
+        <section id="achievements" class="page">
+            <div class="page-header">
+                <h2>Achievements & Badges</h2>
+                <p>Celebrate your meditation journey with pearl badges</p>
+            </div>
+
+            <div class="achievements-container">
+                <div class="achievement-stats">
+                    <div class="stat-card">
+                        <h4>Total Minutes</h4>
+                        <p id="totalMinutes">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Sessions</h4>
+                        <p id="totalSessions">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Current Streak</h4>
+                        <p id="currentStreak">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Badges Earned</h4>
+                        <p id="badgesEarned">0</p>
+                    </div>
+                </div>
+
+                <div class="badges-grid" id="badgesGrid"></div>
+
+                <div class="achievement-journey">
+                    <h3>Your Journey</h3>
+                    <div class="journey-map" id="journeyMap"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progressive Muscle Relaxation -->
+        <section id="pmr" class="page">
+            <div class="page-header">
+                <h2>Progressive Muscle Relaxation</h2>
+                <p>Release tension through guided muscle relaxation</p>
+            </div>
+
+            <div class="pmr-container">
+                <div class="pmr-pace-selector">
+                    <button class="pace-btn active" data-pace="beginner">Beginner</button>
+                    <button class="pace-btn" data-pace="intermediate">Intermediate</button>
+                    <button class="pace-btn" data-pace="advanced">Advanced</button>
+                </div>
+
+                <div class="pmr-body">
+                    <svg class="body-silhouette" viewBox="0 0 100 200">
+                        <!-- Head -->
+                        <circle class="muscle-group" data-group="head" cx="50" cy="20" r="12" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <!-- Neck -->
+                        <rect class="muscle-group" data-group="neck" x="45" y="32" width="10" height="8" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <!-- Shoulders -->
+                        <ellipse class="muscle-group" data-group="shoulders" cx="50" cy="45" rx="25" ry="8" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <!-- Upper Arms -->
+                        <rect class="muscle-group" data-group="upper-arms" x="20" y="45" width="8" height="25" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <rect class="muscle-group" data-group="upper-arms" x="72" y="45" width="8" height="25" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <!-- Forearms -->
+                        <rect class="muscle-group" data-group="forearms" x="20" y="70" width="8" height="25" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <rect class="muscle-group" data-group="forearms" x="72" y="70" width="8" height="25" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <!-- Hands -->
+                        <rect class="muscle-group" data-group="hands" x="18" y="95" width="12" height="10" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <rect class="muscle-group" data-group="hands" x="70" y="95" width="12" height="10" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <!-- Chest -->
+                        <ellipse class="muscle-group" data-group="chest" cx="50" cy="65" rx="18" ry="15" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <!-- Abdomen -->
+                        <rect class="muscle-group" data-group="abdomen" x="35" y="82" width="30" height="20" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <!-- Thighs -->
+                        <rect class="muscle-group" data-group="thighs" x="30" y="105" width="15" height="35" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <rect class="muscle-group" data-group="thighs" x="55" y="105" width="15" height="35" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <!-- Calves -->
+                        <rect class="muscle-group" data-group="calves" x="30" y="140" width="15" height="30" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <rect class="muscle-group" data-group="calves" x="55" y="140" width="15" height="30" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <!-- Feet -->
+                        <rect class="muscle-group" data-group="feet" x="28" y="170" width="18" height="12" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                        <rect class="muscle-group" data-group="feet" x="54" y="170" width="18" height="12" fill="none" stroke="#FFB6C1" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <div class="pmr-controls">
+                    <button class="btn btn-primary" id="startPMRBtn">Start PMR Session</button>
+                    <button class="btn btn-secondary" id="stopPMRBtn" disabled>Stop</button>
+                </div>
+
+                <div class="pmr-status">
+                    <p id="pmrStatus"></p>
+                    <div class="pmr-timer" id="pmrTimer"></div>
+                </div>
+
+                <div class="pmr-certificate" id="pmrCertificate" style="display: none;">
+                    <h3>🎉 Session Complete!</h3>
+                    <p>You've successfully completed your PMR session</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Group Meditation -->
+        <section id="group" class="page">
+            <div class="page-header">
+                <h2>Community Meditation</h2>
+                <p>Meditate with thousands of souls worldwide</p>
+            </div>
+
+            <div class="group-container">
+                <div class="live-counter">
+                    <div class="counter-display">
+                        <span class="souls-count" id="soulsCount">0</span>
+                        <span class="souls-text">souls meditating now</span>
+                    </div>
+                </div>
+
+                <div class="energy-bar">
+                    <h3>Community Energy</h3>
+                    <div class="energy-container">
+                        <div class="energy-fill" id="energyFill"></div>
+                    </div>
+                    <p id="energyText">Building collective calm...</p>
+                </div>
+
+                <div class="ribbon-connection">
+                    <svg class="connection-svg" viewBox="0 0 400 300">
+                        <defs>
+                            <linearGradient id="connectionGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#FFB6C1;stop-opacity:0.6" />
+                                <stop offset="100%" style="stop-color:#FF69B4;stop-opacity:0.6" />
+                            </linearGradient>
+                        </defs>
+                        <path class="ribbon-path" d="M 50 150 Q 100 50, 150 150 T 250 150 T 350 150" fill="none" stroke="url(#connectionGradient)" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="global-stats">
+                    <h3>Global Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Minutes Today</span>
+                            <span class="stat-value" id="globalMinutes">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Peak Time</span>
+                            <span class="stat-value" id="peakTime">6:00 AM</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Active Users</span>
+                            <span class="stat-value" id="activeUsers">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="milestone-celebrations" id="milestoneCelebrations"></div>
+            </div>
+        </section>
+
+        <!-- Mood-Based Music -->
+        <section id="mood" class="page">
+            <div class="page-header">
+                <h2>Mood-Based Music</h2>
+                <p>AI-powered personalized meditation recommendations</p>
+            </div>
+
+            <div class="mood-container">
+                <div class="mood-selector">
+                    <h3>How are you feeling?</h3>
+                    <div class="mood-buttons">
+                        <button class="mood-btn" data-mood="calm">😌 Calm</button>
+                        <button class="mood-btn" data-mood="energized">⚡ Energized</button>
+                        <button class="mood-btn" data-mood="anxious">😰 Anxious</button>
+                        <button class="mood-btn" data-mood="happy">😊 Happy</button>
+                        <button class="mood-btn" data-mood="sad">😢 Sad</button>
+                        <button class="mood-btn" data-mood="stressed">😣 Stressed</button>
+                    </div>
+                </div>
+
+                <div class="api-settings">
+                    <h3>API Configuration</h3>
+                    <div class="api-input-group">
+                        <label for="apiKey">Anthropic API Key:</label>
+                        <input type="password" id="apiKey" placeholder="sk-ant-...">
+                        <button class="btn btn-secondary" id="saveApiKeyBtn">Save Key</button>
+                    </div>
+                    <p class="api-note">Your API key is stored locally and never shared</p>
+                </div>
+
+                <div class="recommendation-display" id="recommendationDisplay" style="display: none;">
+                    <h3>Your Personalized Recommendation</h3>
+                    <div class="recommendation-card">
+                        <div id="recommendationContent"></div>
+                        <button class="btn btn-primary" id="startRecommendedBtn">Start Session</button>
+                    </div>
+                </div>
+
+                <div class="favorite-combinations">
+                    <h3>Favorite Combinations</h3>
+                    <div id="favoritesList"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Ribbon Divider -->
+    <svg class="ribbon-divider" viewBox="0 0 1200 100" preserveAspectRatio="none">
+        <defs>
+            <linearGradient id="ribbonDividerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#FFB6C1;stop-opacity:0.3" />
+                <stop offset="50%" style="stop-color:#FF69B4;stop-opacity:0.5" />
+                <stop offset="100%" style="stop-color:#FFB6C1;stop-opacity:0.3" />
+            </linearGradient>
+        </defs>
+        <path d="M 0 50 Q 300 0, 600 50 T 1200 50" fill="none" stroke="url(#ribbonDividerGradient)" stroke-width="3"/>
+    </svg>
+
+    <!-- Scripts -->
+    <script src="/app.js"></script>
+</body>
+</html>
